@@ -2,13 +2,13 @@ package com.MyTutor2.service.impl;
 
 import com.MyTutor2.model.entity.Category;
 import com.MyTutor2.model.entity.TutoringOffer;
-import com.MyTutor2.model.entity.User;
+import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.model.entity.UserRoleEntity;
 import com.MyTutor2.model.enums.CategoryNameEnum;
 import com.MyTutor2.model.enums.UserRoleEnum;
 import com.MyTutor2.repo.CategoryRepository;
 import com.MyTutor2.repo.TutoringRepository;
-import com.MyTutor2.repo.UserRepository;
+import com.MyTutor2.user.domain.UserRepository;
 import com.MyTutor2.repo.UserRoleRepository;
 import com.MyTutor2.service.InitDataService;
 import org.springframework.security.crypto.password.PasswordEncoder;

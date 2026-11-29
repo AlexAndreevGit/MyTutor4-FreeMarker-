@@ -7,16 +7,12 @@ import com.MyTutor2.exceptions.UserNotFoundException;
 import com.MyTutor2.model.DTOs.TutorialAddDTO;
 import com.MyTutor2.model.DTOs.TutorialEditDTO;
 import com.MyTutor2.model.DTOs.TutorialViewDTO;
-import com.MyTutor2.model.DTOs.UserDTO;
 import com.MyTutor2.model.entity.TutoringOffer;
-import com.MyTutor2.model.entity.User;
+import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.model.enums.CategoryNameEnum;
-import com.MyTutor2.repo.UserRepository;
-import com.MyTutor2.service.OpenAIService;
+import com.MyTutor2.user.domain.UserRepository;
 import com.MyTutor2.service.TutorialsService;
-import com.MyTutor2.service.UserService;
-import org.modelmapper.ModelMapper;
-import org.springframework.http.ResponseEntity;
+import com.MyTutor2.user.domain.UserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import jakarta.validation.Valid;
@@ -27,25 +23,19 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Controller
-@RequestMapping("/tutorials")   ///tutorials/ask-question
+@RequestMapping("/tutorials")
 public class TutorialsController {
 
     private TutorialsService tutorialsService;
-    private OpenAIService openAIService;
-    private ModelMapper modelMapper;
-    private UserRepository userRepository; // TODO delete, not used
-    private UserService userService; // TODO delete, not used
+    private UserRepository userRepository;
+    private UserService userService;
 
-    public TutorialsController(TutorialsService tutorialsService, OpenAIService openAIService,ModelMapper modelMapper,UserRepository userRepository, UserService userService) {
+    public TutorialsController(TutorialsService tutorialsService,UserRepository userRepository, UserService userService) {
         this.tutorialsService = tutorialsService;
-        this.openAIService = openAIService;
-        this.modelMapper = modelMapper;            // TODO delete
-        this.userRepository = userRepository;      // TODO delete, not used
+        this.userRepository = userRepository;
         this.userService = userService;
     }
 
@@ -115,32 +105,6 @@ public class TutorialsController {
         return "redirect:/users/my-informationFM";
     }
 
-    @PostMapping("/ask-question")
-    public ResponseEntity<Map<String, Object>> askQuestion(@RequestBody Map<String, String> payload) { //
-        Map<String, Object> response = new HashMap<>();
-        String query = payload.get("query");
-
-        String answer = openAIService.askQuestion(query);
-        response.put("answer", answer);
-
-        return ResponseEntity.ok(response);
-    }
-
-    @GetMapping("/ask-question")
-    public String askQuestion() {
-        return "ask-question";
-    }
-
-    @GetMapping("/ask-questionFM")
-    public String askQuestion2( Model model, Authentication auth) {
-
-        model.addAttribute("isAuthenticated", auth != null && auth.isAuthenticated());
-        boolean isAdmin = auth != null && auth.getAuthorities().stream()
-                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
-        model.addAttribute("hasRole_Admin", isAdmin);
-
-        return "ask-questionFM";
-    }
 
     @GetMapping("/infoFM")
     public String informaticsOffersFM(@AuthenticationPrincipal UserDetails userDetails, Model model, Authentication auth) {

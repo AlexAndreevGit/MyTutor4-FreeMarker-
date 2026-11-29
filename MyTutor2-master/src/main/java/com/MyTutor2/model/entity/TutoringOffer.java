@@ -1,6 +1,7 @@
 package com.MyTutor2.model.entity;
 
 
+import com.MyTutor2.user.domain.model.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
@@ -8,7 +9,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tutoringOffer")

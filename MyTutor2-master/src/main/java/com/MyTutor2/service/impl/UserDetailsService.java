@@ -1,10 +1,10 @@
 package com.MyTutor2.service.impl;
 
 import com.MyTutor2.model.MyTutorUserDetails;
-import com.MyTutor2.model.entity.User;
+import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.model.entity.UserRoleEntity;
 import com.MyTutor2.model.enums.UserRoleEnum;
-import com.MyTutor2.repo.UserRepository;
+import com.MyTutor2.user.domain.UserRepository;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

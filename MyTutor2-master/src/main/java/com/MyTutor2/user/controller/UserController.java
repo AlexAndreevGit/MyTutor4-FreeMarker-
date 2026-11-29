@@ -1,15 +1,15 @@
-package com.MyTutor2.controller;
+package com.MyTutor2.user.controller;
 
 import com.MyTutor2.exceptions.TutorialNotFoundException;
 import com.MyTutor2.model.DTOs.TutorialViewDTO;
 import com.MyTutor2.model.DTOs.UserLogInDTO;
 import com.MyTutor2.model.DTOs.UserRegisterDTO;
 import com.MyTutor2.model.entity.TutoringOffer;
-import com.MyTutor2.model.entity.User;
-import com.MyTutor2.repo.UserRepository;
+import com.MyTutor2.user.domain.model.User;
+import com.MyTutor2.user.domain.UserRepository;
 import com.MyTutor2.service.ExRateService;
 import com.MyTutor2.service.TutorialsService;
-import com.MyTutor2.service.UserService;
+import com.MyTutor2.user.domain.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -28,7 +28,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.util.List;
-import java.util.stream.Stream;
 
 @Controller
 @RequestMapping("/users")

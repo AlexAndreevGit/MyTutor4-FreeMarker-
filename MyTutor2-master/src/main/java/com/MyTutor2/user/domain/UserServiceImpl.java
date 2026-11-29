@@ -1,16 +1,14 @@
-package com.MyTutor2.service.impl;
+package com.MyTutor2.user.domain;
 
 import com.MyTutor2.exceptions.TutorialNotFoundException;
 import com.MyTutor2.model.DTOs.TutorialViewDTO;
 import com.MyTutor2.model.DTOs.UserDTO;
 import com.MyTutor2.model.DTOs.UserRegisterDTO;
-import com.MyTutor2.model.entity.User;
+import com.MyTutor2.service.impl.ExRateServiceImpl;
+import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.model.entity.UserRoleEntity;
-import com.MyTutor2.repo.TutoringRepository;
-import com.MyTutor2.repo.UserRepository;
 import com.MyTutor2.repo.UserRoleRepository;
 import com.MyTutor2.service.TutorialsService;
-import com.MyTutor2.service.UserService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.modelmapper.ModelMapper;
@@ -95,7 +93,7 @@ public class UserServiceImpl implements UserService {
 
     }
 
-    @Transactional //is used to specify the scope of a single database transaction
+    @Transactional
     @Override
     public void deleteUser(User logedInUser) throws TutorialNotFoundException {
 

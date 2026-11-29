@@ -1,7 +1,6 @@
-package com.MyTutor2.service.impl;
+package com.MyTutor2.assistant.infrastructure;
 
-import com.MyTutor2.config.OpenAIAPIConfig;
-import com.MyTutor2.service.OpenAIService;
+import com.MyTutor2.assistant.domain.AnswerProvider;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -14,24 +13,21 @@ import java.util.Map;
 
 // ChatBotAPI_5
 @Service
-public class OpenAIServiceImpl implements OpenAIService {
+public class OpenAIAnswerProvider implements AnswerProvider {
 
     private OpenAIAPIConfig openAIAPIConfig;
 
     private final RestClient.Builder restClientBuilder;
     private RestClient restClient;
 
-    public OpenAIServiceImpl(RestClient.Builder restClientBuilder, OpenAIAPIConfig openAIAPIConfig) {
+    public OpenAIAnswerProvider(RestClient.Builder restClientBuilder, OpenAIAPIConfig openAIAPIConfig) {
         this.restClientBuilder = restClientBuilder;
         this.openAIAPIConfig = openAIAPIConfig;
     }
 
 
-    public String askQuestion(String question) {
-        String prompt = "You are a helpful chatbot that assists people with their questions about programming, mathematics and data science. " +
-                "Make sure to answer the question as best as you can, providing some context. Keep in mind that the person asking" +
-                "the question is probably a junior developer or a student, so make sure to keep the answer simple and explain any complex concepts" +
-                "The question is" + question;
+    @Override
+    public String answer(String prompt) {
 
         // Create a map representing the message: {"role": "user", "content": PROMPT}
         Map<String, Object> messageContent = new HashMap<>();

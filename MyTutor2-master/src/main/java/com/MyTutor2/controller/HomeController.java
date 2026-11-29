@@ -1,9 +1,9 @@
 package com.MyTutor2.controller;
 
 import com.MyTutor2.model.entity.TutoringOffer;
-import com.MyTutor2.model.entity.User;
+import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.repo.TutoringRepository;
-import com.MyTutor2.repo.UserRepository;
+import com.MyTutor2.user.domain.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

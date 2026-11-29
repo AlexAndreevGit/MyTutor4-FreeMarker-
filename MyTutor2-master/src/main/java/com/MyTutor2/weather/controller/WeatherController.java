@@ -1,6 +1,6 @@
-package com.MyTutor2.controller;
+package com.MyTutor2.weather.controller;
 
-import com.MyTutor2.service.impl.WeatherService;
+import com.MyTutor2.weather.application.WeatherQueryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,11 +13,11 @@ import java.util.Map;
 public class WeatherController {
 
     @Autowired
-    private WeatherService weatherService;
+    private WeatherQueryService weatherQueryService;
 
     @GetMapping("/berlin")
     public Map<String,Object> getBerlinTemperature(){
-        double temperature= weatherService.getCurrentTemperatureInBerlin();
+        double temperature= weatherQueryService.getCurrentTemperatureInBerlin();
         return Map.of("city","Berlin","temperature",temperature,"units","°C");
     }
 

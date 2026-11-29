@@ -1,4 +1,4 @@
-package com.MyTutor2.config;
+package com.MyTutor2.assistant.infrastructure;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;

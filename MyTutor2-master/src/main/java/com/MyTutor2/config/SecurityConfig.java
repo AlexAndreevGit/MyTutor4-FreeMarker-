@@ -1,6 +1,6 @@
 package com.MyTutor2.config;
 
-import com.MyTutor2.repo.UserRepository;
+import com.MyTutor2.user.domain.UserRepository;
 
 import com.MyTutor2.service.impl.UserDetailsService;
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
@@ -8,8 +8,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -25,7 +23,7 @@ public class SecurityConfig {
                             authorizeRequests
                                     .requestMatchers(PathRequest.toStaticResources().atCommonLocations()).permitAll()
                                     .requestMatchers("/","/home","/home2", "/about-us", "users/login", "users/loginFM","/users/login-error", "users/register", "users/registerFM","/api/convert").permitAll()
-                                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                                    .requestMatchers("/admin/**").hasRole("ADMIN")  //URL level security
                                     .anyRequest().authenticated()
                 )
                 .formLogin(formLogin ->
