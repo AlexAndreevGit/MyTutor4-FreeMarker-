@@ -1,9 +1,9 @@
 package com.MyTutor2.user.domain;
 
 
-import com.MyTutor2.exceptions.TutorialNotFoundException;
-import com.MyTutor2.model.DTOs.UserDTO;
-import com.MyTutor2.model.DTOs.UserRegisterDTO;
+import com.MyTutor2.tutoringOffer.domain.TutorialNotFoundException;
+import com.MyTutor2.user.domain.model.UserDTO;
+import com.MyTutor2.user.domain.model.UserRegisterDTO;
 import com.MyTutor2.user.domain.model.User;
 
 import java.util.List;

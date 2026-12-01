@@ -1,18 +1,18 @@
 package com.myTutor2.service.impl;
 
 
-import com.MyTutor2.exceptions.CategoryNotFoundException;
-import com.MyTutor2.exceptions.UserNotFoundException;
-import com.MyTutor2.model.DTOs.TutorialAddDTO;
-import com.MyTutor2.model.DTOs.TutorialViewDTO;
-import com.MyTutor2.model.entity.Category;
-import com.MyTutor2.model.entity.TutoringOffer;
+import com.MyTutor2.tutoringOffer.domain.CategoryNotFoundException;
+import com.MyTutor2.user.domain.UserNotFoundException;
+import com.MyTutor2.tutoringOffer.domain.model.TutorialAddDTO;
+import com.MyTutor2.tutoringOffer.domain.model.TutorialViewDTO;
+import com.MyTutor2.tutoringOffer.domain.model.Category;
+import com.MyTutor2.tutoringOffer.domain.model.TutoringOffer;
 import com.MyTutor2.user.domain.model.User;
-import com.MyTutor2.model.enums.CategoryNameEnum;
-import com.MyTutor2.repo.CategoryRepository;
-import com.MyTutor2.repo.TutoringRepository;
+import com.MyTutor2.tutoringOffer.domain.CategoryNameEnum;
+import com.MyTutor2.tutoringOffer.domain.CategoryRepository;
+import com.MyTutor2.tutoringOffer.domain.TutoringRepository;
 import com.MyTutor2.user.domain.UserRepository;
-import com.MyTutor2.service.impl.TutorialsServiceImpl;
+import com.MyTutor2.tutoringOffer.domain.TutorialsServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

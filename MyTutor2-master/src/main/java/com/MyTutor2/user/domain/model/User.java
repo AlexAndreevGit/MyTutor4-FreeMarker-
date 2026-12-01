@@ -1,9 +1,8 @@
 package com.MyTutor2.user.domain.model;
 
 
-import com.MyTutor2.model.entity.BaseEntity;
-import com.MyTutor2.model.entity.TutoringOffer;
-import com.MyTutor2.model.entity.UserRoleEntity;
+import com.MyTutor2.general.entity.BaseEntity;
+import com.MyTutor2.tutoringOffer.domain.model.TutoringOffer;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;

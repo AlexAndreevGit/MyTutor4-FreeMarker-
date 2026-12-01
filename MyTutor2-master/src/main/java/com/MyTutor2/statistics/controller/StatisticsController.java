@@ -1,6 +1,6 @@
 package com.MyTutor2.statistics.controller;
 
-import com.MyTutor2.model.DTOs.UserDTO;
+import com.MyTutor2.user.domain.model.UserDTO;
 import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.user.domain.UserRepository;
 import com.MyTutor2.user.domain.UserService;

@@ -1,11 +1,11 @@
 package com.MyTutor2.service.impl;
 
-import com.MyTutor2.model.DTOs.UserRegisterDTO;
+import com.MyTutor2.user.domain.model.UserRegisterDTO;
 import com.MyTutor2.user.domain.UserServiceImpl;
 import com.MyTutor2.user.domain.model.User;
-import com.MyTutor2.model.entity.UserRoleEntity;
+import com.MyTutor2.user.domain.model.UserRoleEntity;
 import com.MyTutor2.user.domain.UserRepository;
-import com.MyTutor2.repo.UserRoleRepository;
+import com.MyTutor2.user.domain.UserRoleRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

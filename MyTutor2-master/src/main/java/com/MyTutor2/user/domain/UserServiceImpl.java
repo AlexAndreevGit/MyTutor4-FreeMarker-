@@ -1,14 +1,13 @@
 package com.MyTutor2.user.domain;
 
-import com.MyTutor2.exceptions.TutorialNotFoundException;
-import com.MyTutor2.model.DTOs.TutorialViewDTO;
-import com.MyTutor2.model.DTOs.UserDTO;
-import com.MyTutor2.model.DTOs.UserRegisterDTO;
-import com.MyTutor2.service.impl.ExRateServiceImpl;
+import com.MyTutor2.tutoringOffer.domain.TutorialNotFoundException;
+import com.MyTutor2.tutoringOffer.domain.model.TutorialViewDTO;
+import com.MyTutor2.user.domain.model.UserDTO;
+import com.MyTutor2.user.domain.model.UserRegisterDTO;
+import com.MyTutor2.exchangerate.domain.ExRateServiceImpl;
 import com.MyTutor2.user.domain.model.User;
-import com.MyTutor2.model.entity.UserRoleEntity;
-import com.MyTutor2.repo.UserRoleRepository;
-import com.MyTutor2.service.TutorialsService;
+import com.MyTutor2.user.domain.model.UserRoleEntity;
+import com.MyTutor2.tutoringOffer.domain.TutorialsService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.modelmapper.ModelMapper;

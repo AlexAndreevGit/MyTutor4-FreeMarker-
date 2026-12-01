@@ -1,14 +1,14 @@
 package com.MyTutor2.user.controller;
 
-import com.MyTutor2.exceptions.TutorialNotFoundException;
-import com.MyTutor2.model.DTOs.TutorialViewDTO;
-import com.MyTutor2.model.DTOs.UserLogInDTO;
-import com.MyTutor2.model.DTOs.UserRegisterDTO;
-import com.MyTutor2.model.entity.TutoringOffer;
+import com.MyTutor2.tutoringOffer.domain.TutorialNotFoundException;
+import com.MyTutor2.tutoringOffer.domain.model.TutorialViewDTO;
+import com.MyTutor2.user.domain.model.UserLogInDTO;
+import com.MyTutor2.user.domain.model.UserRegisterDTO;
+import com.MyTutor2.tutoringOffer.domain.model.TutoringOffer;
 import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.user.domain.UserRepository;
-import com.MyTutor2.service.ExRateService;
-import com.MyTutor2.service.TutorialsService;
+import com.MyTutor2.exchangerate.domain.ExRateService;
+import com.MyTutor2.tutoringOffer.domain.TutorialsService;
 import com.MyTutor2.user.domain.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
