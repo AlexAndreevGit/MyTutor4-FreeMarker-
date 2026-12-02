@@ -19,7 +19,7 @@
             <p class="form-subtitle">Sign in to access your tutoring account</p>
         </div>
 
-        <form action="/users/login"
+        <form action="/users/loginFM"
               method="POST">
 
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />

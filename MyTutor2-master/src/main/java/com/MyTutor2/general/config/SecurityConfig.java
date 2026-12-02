@@ -22,14 +22,14 @@ public class SecurityConfig {
                     authorizeRequests ->
                             authorizeRequests
                                     .requestMatchers(PathRequest.toStaticResources().atCommonLocations()).permitAll()
-                                    .requestMatchers("/","/home","/home2", "/about-us", "users/login", "users/loginFM","/users/login-error", "users/register", "users/registerFM","/api/convert").permitAll()
+                                    .requestMatchers("/","/home", "/about-us", "/users/loginFM","/users/login-error", "/users/register", "/users/registerFM","/api/convert").permitAll()
                                     .requestMatchers("/admin/**").hasRole("ADMIN")  //URL level security
                                     .anyRequest().authenticated()
                 )
                 .formLogin(formLogin ->
                         formLogin
-                                .loginPage("/users/login")     //the login page should be our custom login page
-                                .loginProcessingUrl("/users/login")  // <--- Delete ? TODO
+                                .loginPage("/users/loginFM")     //URL leading to my custom login page. GET that returns the page
+                                .loginProcessingUrl("/users/loginFM")  // The form in loginFM is triggering a POST to /users/loginFM. Spring security handels the authentification
                                 .usernameParameter("username") //The name of the username parameter. Same as in the login.html
                                 .passwordParameter("password")
                                 .defaultSuccessUrl("/home",true)
@@ -38,7 +38,7 @@ public class SecurityConfig {
                 .logout(
                         logout ->
                                 logout.logoutUrl("/users/logout")       // If we want to logout then we need to create a post request to this URL.
-                                        .logoutSuccessUrl("/")
+                                        .logoutSuccessUrl("/home")
                                         .invalidateHttpSession(true)
 
                 )
