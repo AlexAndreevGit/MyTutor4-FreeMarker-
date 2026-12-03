@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true) //performace reasones for methods taht only are reading
 public class UserServiceImpl implements UserService {
 
 
@@ -75,6 +76,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional // overrides @Transactional(readOnly = true)
     public void registerUser(UserRegisterDTO userRegisterDTO) {
 
         User user = modelMapper.map(userRegisterDTO, User.class);
@@ -92,7 +94,7 @@ public class UserServiceImpl implements UserService {
 
     }
 
-    @Transactional
+    @Transactional  // overrides @Transactional(readOnly = true) because multiple steps
     @Override
     public void deleteUser(User logedInUser) throws TutorialNotFoundException {
 
@@ -117,6 +119,7 @@ public class UserServiceImpl implements UserService {
 
     }
 
+    @Transactional
     @Override
     public void deleteUserById(Long userId) throws TutorialNotFoundException {
         User user = userRepository.findById(userId).orElse(null);
