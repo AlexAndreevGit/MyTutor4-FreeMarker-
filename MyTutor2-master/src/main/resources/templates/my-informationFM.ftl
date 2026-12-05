@@ -116,7 +116,7 @@
 
                                 <form action="/tutorials/edit/${w.id}" method="post" style="display: inline">
                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                    <button type="submit" class="btn-addToFavorite">
+                                    <button type="submit" class="btn-addOrRemoveFromFavorite">
                                         <i class="fas fa-wrench" style="margin-right: 6px;"></i>Edit
                                     </button>
                                 </form>
@@ -126,7 +126,7 @@
                                       style="display: inline"
                                       onsubmit="return confirm('Are you sure you want to delete this offer?')">
                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                    <button type="submit" class="btn-addToFavorite">
+                                    <button type="submit" class="btn-addOrRemoveFromFavorite">
                                         <i class="fas fa-trash-alt" style="margin-right: 6px;"></i>Remove
                                     </button>
                                 </form>
@@ -199,7 +199,7 @@
                                 <form action="/tutorials/removeOfferFromFavorite/${w.id}" method="post"
                                       style="display: inline">
                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                    <button type="submit" class="btn-delete">
+                                    <button type="submit" class="btn-addOrRemoveFromFavorite">
                                         <i class="fas fa-trash-alt" style="margin-right: 6px;"></i>Remove
                                     </button>
                                 </form>

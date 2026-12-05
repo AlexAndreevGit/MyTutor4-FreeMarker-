@@ -76,7 +76,7 @@
 
                                 <div class="offer-tutor">
 
-                                    <button type="button" class="btn-addToFavorite" data-bs-toggle="modal"
+                                    <button type="button" class="btn-addOrRemoveFromFavorite" data-bs-toggle="modal"
                                             data-bs-target="#emailModal-${w.id}">
                                         <i class="fas fa-user-graduate me-2" style="margin-right: 8px"></i> Send an
                                         Email to ${w.emailOfTheTutor}
@@ -88,7 +88,7 @@
 
                                 <form action="/tutorials/addToFavorite/${w.id}" method="post" style="display: inline">
                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                    <button type="submit" class="btn-addToFavorite">
+                                    <button type="submit" class="btn-addOrRemoveFromFavorite">
                                         <i class="fas fa-star" style="color: #007bff;"></i> add to favorite
                                     </button>
                                 </form>

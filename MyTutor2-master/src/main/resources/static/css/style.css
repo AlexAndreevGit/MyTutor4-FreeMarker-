@@ -226,7 +226,7 @@ body {
     background: transparent;
 }
 
-.btn-addToFavorite{
+.btn-addOrRemoveFromFavorite{
     color: #007bff;
     border: 1px solid #007bff;
     background: transparent;
