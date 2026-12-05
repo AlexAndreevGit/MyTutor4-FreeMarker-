@@ -208,14 +208,5 @@ public class UserController {
         return "redirect:/";
     }
 
-    @PostMapping("/removeByAdmin/{id}")
-    public String removeUserByAdmin(@PathVariable("id") Long userId) throws TutorialNotFoundException {
-
-        userService.deleteUserById(userId);
-
-        return "redirect:/admin/statisticsFM";
-    }
-
-
 
 }

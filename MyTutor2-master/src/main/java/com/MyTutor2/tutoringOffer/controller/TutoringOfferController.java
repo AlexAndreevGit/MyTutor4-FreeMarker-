@@ -1,6 +1,7 @@
 package com.MyTutor2.tutoringOffer.controller;
 
 
+import com.MyTutor2.tutoringOffer.application.TutoringOfferApplicationService;
 import com.MyTutor2.tutoringOffer.domain.CategoryNotFoundException;
 import com.MyTutor2.tutoringOffer.domain.TutorialNotFoundException;
 import com.MyTutor2.user.domain.UserNotFoundException;
@@ -27,13 +28,15 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/tutorials")
-public class TutorialsController {
+public class TutoringOfferController {
 
-    private TutorialsService tutorialsService;
-    private UserRepository userRepository;
-    private UserService userService;
+    private final TutoringOfferApplicationService tutoringOfferApplicationService;
+    private final TutorialsService tutorialsService;
+    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public TutorialsController(TutorialsService tutorialsService,UserRepository userRepository, UserService userService) {
+    public TutoringOfferController(TutoringOfferApplicationService tutoringOfferApplicationService, TutorialsService tutorialsService, UserRepository userRepository, UserService userService) {
+        this.tutoringOfferApplicationService = tutoringOfferApplicationService;
         this.tutorialsService = tutorialsService;
         this.userRepository = userRepository;
         this.userService = userService;
@@ -85,9 +88,9 @@ public class TutorialsController {
 
     @PostMapping("/addAfterEdit")
     public String editutorial(@AuthenticationPrincipal UserDetails userDetails,  // source: Spring security
-                                 @Valid TutorialEditDTO tutorialEditDTO,              // source: HTTP request
-                                 BindingResult bindingResult,                       // source: Spring MVC
-                                 Model model) throws UserNotFoundException, CategoryNotFoundException {           // source: Spring MVC
+                              @Valid TutorialEditDTO tutorialEditDTO,              // source: HTTP request
+                              BindingResult bindingResult,                       // source: Spring MVC
+                              Model model) throws UserNotFoundException, CategoryNotFoundException {           // source: Spring MVC
 
         //BindingResult bindingResult - through bindingResult we can access the result(errors) from the validation
         if (bindingResult.hasErrors()) {
@@ -146,7 +149,7 @@ public class TutorialsController {
     }
 
     @GetMapping("/otherFM")
-    public String otherOffers(@AuthenticationPrincipal UserDetails userDetails, Model model , Authentication auth) {
+    public String otherOffers(@AuthenticationPrincipal UserDetails userDetails, Model model, Authentication auth) {
 
         if (userDetails == null) {
             return "/";
@@ -165,41 +168,27 @@ public class TutorialsController {
     }
 
     @PostMapping("/removeFromMyOffers/{id}")
-    public String remove(@PathVariable Long id) throws TutorialNotFoundException {
+    public String removeOfferFromMyOffers(
+            @PathVariable("id") Long offerId,
+            @AuthenticationPrincipal UserDetails userDetails) throws TutorialNotFoundException {
 
-        List<User> allUsers = userService.findAllUsers();
+        tutoringOfferApplicationService.removeOfferFromMyOffers(offerId,userDetails.getUsername());
 
-        for(User user : allUsers) {  //Iterate through all users to find the one who has this offer in his favorite offers
-            List<TutoringOffer> favoriteOffers = user.getFavoriteTutoringOffers();
-            for(TutoringOffer offer : favoriteOffers) {
-                if(offer.getId().equals(id)) {  //If the offer is found in the user's favorite offers
-                    favoriteOffers.remove(offer);  //Remove it from the user's favorite offers
-                    user.setFavoriteTutoringOffers(favoriteOffers);
-                    userRepository.save(user);  // Save the updated user back to the database
-                    break;  // Exit the loop once the offer is removed
-                }
-            }
-
-        }
-
-        tutorialsService.removeOfferById(id);
-
-        return "redirect:/home";
+        return "redirect:/users/my-informationFM";
     }
-
 
 
     @PostMapping("/removeOfferFromFavorite/{id}")
     public String removeOfferFromFavorite(@PathVariable Long id,
                                           @AuthenticationPrincipal UserDetails userDetails,
-                                          @RequestHeader(value = "Referer",required = false) String referer) throws TutorialNotFoundException {
+                                          @RequestHeader(value = "Referer", required = false) String referer) throws TutorialNotFoundException {
 
         User user = userService.findUserByUsername(userDetails.getUsername());
 
         List<TutoringOffer> listOfFavoriteOffers = user.getFavoriteTutoringOffers();
 
-        for(TutoringOffer offer : listOfFavoriteOffers) {  //Iterate through the list of favorite offers to find the one to remove
-            if(offer.getId().equals(id)) {
+        for (TutoringOffer offer : listOfFavoriteOffers) {  //Iterate through the list of favorite offers to find the one to remove
+            if (offer.getId().equals(id)) {
                 // If the offer is found, remove it from the list
                 listOfFavoriteOffers.remove(offer);
                 user.setFavoriteTutoringOffers(listOfFavoriteOffers);
@@ -209,14 +198,14 @@ public class TutorialsController {
 
         }
 
-        return "redirect:" + (referer != null ? referer : "/") ;
+        return "redirect:" + (referer != null ? referer : "/");
     }
 
     //The input is send as a query parameter "http://localhost:8080/tutorials/informaticsFind?searchTerm=JAvas"
     @GetMapping("/informaticsFind")
     public String findInformaticsOffers(@RequestParam("searchTerm") String searchTerm, Model model, Authentication auth) {
         // Suche nach Angeboten basierend auf dem Suchbegriff
-        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm,2L);
+        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm, 2L);
 
         // Ergebnisse dem Model hinzufügen
         model.addAttribute("informaticsTutorialsAsView", searchResults);
@@ -235,7 +224,7 @@ public class TutorialsController {
     @GetMapping("/mathematicsFind")
     public String findMathematicsOffers(@RequestParam("searchTerm") String searchTerm, Model model, Authentication auth) {
         // Suche nach Angeboten basierend auf dem Suchbegriff
-        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm,1L);
+        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm, 1L);
 
         // Ergebnisse dem Model hinzufügen
         model.addAttribute("mathematicsTutorialsAsView", searchResults);
@@ -254,7 +243,7 @@ public class TutorialsController {
     @GetMapping("/otherFind")
     public String findOtherOffers(@RequestParam("searchTerm") String searchTerm, Model model, Authentication auth) {
         // Suche nach Angeboten basierend auf dem Suchbegriff
-        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm,3L);
+        List<TutorialViewDTO> searchResults = tutorialsService.findAllTutoringOffersByWordInTitleAndSubjectID(searchTerm, 3L);
 
         // Ergebnisse dem Model hinzufügen
         model.addAttribute("otherTutorialsAsView", searchResults);
@@ -294,14 +283,14 @@ public class TutorialsController {
 
     //a method getting /sortAlphabetically
     @GetMapping("/sortAlphabetically")
-    public String sortAlphabetically(@RequestParam("categoryId") Long categoryId,String typeForSort, Model model, Authentication auth) {
+    public String sortAlphabetically(@RequestParam("categoryId") Long categoryId, String typeForSort, Model model, Authentication auth) {
 
         List<TutorialViewDTO> Offers = tutorialsService.findAllByCategoryID(categoryId);
         List<TutorialViewDTO> sortedOffers = new ArrayList<>();
 
-        if(typeForSort.equals("alphabetical")){
+        if (typeForSort.equals("alphabetical")) {
             sortedOffers = tutorialsService.sortAlphabetically(Offers);
-        }else if (typeForSort.equals("date")){
+        } else if (typeForSort.equals("date")) {
             sortedOffers = tutorialsService.sortByDate(Offers);
         }
 

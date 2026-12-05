@@ -7,13 +7,14 @@ import com.MyTutor2.tutoringOffer.domain.model.TutorialEditDTO;
 import com.MyTutor2.tutoringOffer.domain.model.TutorialViewDTO;
 import com.MyTutor2.tutoringOffer.domain.model.Category;
 import com.MyTutor2.tutoringOffer.domain.model.TutoringOffer;
+import com.MyTutor2.user.domain.UserService;
 import com.MyTutor2.user.domain.model.User;
 import com.MyTutor2.user.domain.UserRepository;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClient;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -25,16 +26,17 @@ public class TutorialsServiceImpl implements TutorialsService {
     private ModelMapper modelMapper;
     private UserRepository userRepository;
     private CategoryRepository categoryRepository;
-    private final RestClient restClient;
+    private final UserService userService;
 
     private final Logger LOGGER = LoggerFactory.getLogger(ExRateServiceImpl.class);  //initialise a logger to log messages
 
-    public TutorialsServiceImpl(TutoringRepository tutoringRepository, ModelMapper modelMapper, UserRepository userRepository, CategoryRepository categoryRepository, RestClient.Builder restClientBuilder) {
+    //Todo lasy because of circular dependency with userService
+    public TutorialsServiceImpl(TutoringRepository tutoringRepository, ModelMapper modelMapper, UserRepository userRepository, CategoryRepository categoryRepository, @Lazy UserService userService) {
         this.tutoringRepository = tutoringRepository;
         this.modelMapper = modelMapper;
         this.userRepository = userRepository;
         this.categoryRepository = categoryRepository;
-        this.restClient = restClientBuilder.build();
+        this.userService = userService;
     }
 
     @Override
@@ -80,7 +82,7 @@ public class TutorialsServiceImpl implements TutorialsService {
 
 
     @Override
-    public void addTutoringOffer(TutorialAddDTO tutorialAddDTO, String userName) throws CategoryNotFoundException,UserNotFoundException {
+    public void addTutoringOffer(TutorialAddDTO tutorialAddDTO, String userName) throws CategoryNotFoundException, UserNotFoundException {
 
         TutoringOffer tutoringOffer = modelMapper.map(tutorialAddDTO, TutoringOffer.class);
 
@@ -105,7 +107,7 @@ public class TutorialsServiceImpl implements TutorialsService {
     }
 
     @Override
-    public void addTutoringOfferAfterEdit(TutorialEditDTO tutorialEditDTO, String userName) throws CategoryNotFoundException,UserNotFoundException {
+    public void addTutoringOfferAfterEdit(TutorialEditDTO tutorialEditDTO, String userName) throws CategoryNotFoundException, UserNotFoundException {
 
         TutoringOffer tutoringOffer = modelMapper.map(tutorialEditDTO, TutoringOffer.class);
 
@@ -129,7 +131,23 @@ public class TutorialsServiceImpl implements TutorialsService {
     }
 
     @Override
-    public void removeOfferById(Long id) throws TutorialNotFoundException{
+    public void removeOfferById(Long id) throws TutorialNotFoundException {
+
+        List<User> allUsers = userService.findAllUsers();
+
+        //TODO it can be done better
+        for (User user : allUsers) {  //Iterate through all users to find the one who has this offer in his favorite offers
+            List<TutoringOffer> favoriteOffers = user.getFavoriteTutoringOffers();
+            for (TutoringOffer offer : favoriteOffers) {
+                if (offer.getId().equals(id)) {  //If the offer is found in the user's favorite offers
+                    favoriteOffers.remove(offer);  //Remove it from the user's favorite offers
+                    user.setFavoriteTutoringOffers(favoriteOffers);
+                    userRepository.save(user);  // Save the updated user back to the database
+                    break;  // Exit the loop once the offer is removed
+                }
+            }
+
+        }
 
         if (!tutoringRepository.existsById(id)) {
             throw new TutorialNotFoundException(id);
