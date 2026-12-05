@@ -55,10 +55,25 @@
                             </div>
 
                             <div class="offer-footer">
+
                                 <div class="offer-tutor">
-                                    <i class="fas fa-user-graduate me-2"></i>
-                                    <a href="#" class="tutor-email" >${w.emailOfTheTutor}</a>
+
+                                    <button type="button" class="btn-addOrRemoveFromFavorite" data-bs-toggle="modal"
+                                            data-bs-target="#emailModal-${w.id}">
+                                        <i class="fas fa-user-graduate me-2" style="margin-right: 8px"></i> Send an
+                                        Email to ${w.emailOfTheTutor}
+                                    </button>
+
+                                    <i class="fas fa-calendar-alt" style="margin-left: 0.7rem"></i>
+                                    <p style="margin-left: 0.5rem">${w.getCreatedOn()}</p>
                                 </div>
+
+                                <form action="/tutorials/addToFavorite/${w.id}" method="post" style="display: inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-addOrRemoveFromFavorite">
+                                        <i class="fas fa-star" style="color: #007bff;"></i> add to favorite
+                                    </button>
+                                </form>
 
                             </div>
 
