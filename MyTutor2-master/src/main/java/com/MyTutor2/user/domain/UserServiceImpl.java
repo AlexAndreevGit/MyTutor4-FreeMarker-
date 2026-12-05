@@ -135,9 +135,9 @@ public class UserServiceImpl implements UserService {
 
             userRepository.delete(user);
 
-            LOGGER.info("User with id {} was deleted.", userId);
+            LOGGER.info("User with id: {} was deleted.", userId);
         } else {
-            LOGGER.warn("User with id {} not found.", userId);
+            LOGGER.warn("User with id: {} not found.", userId);
         }
     }
 

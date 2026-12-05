@@ -18,53 +18,53 @@
                 <i class="fas fa-user-circle"></i>
             </div>
 
-            <h1 class="profile-title" >${userName}</h1>
-            <p class="profile-subtitle" >${userEmail}</p>
+            <h1 class="profile-title">${userName}</h1>
+            <p class="profile-subtitle">${userEmail}</p>
         </div>
 
         <div class="div-home">
-        <div class="profile-stats">
+            <div class="profile-stats">
 
-            <div class="stat-card">
+                <div class="stat-card">
 
-                <div class="stat-icon">
-                    <i class="fas fa-book"></i>
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <h3 class="stat-value">${numberOfClasses}</h3>
+                        <p class="stat-label">Classes</p>
+                    </div>
+
                 </div>
 
-                <div class="stat-content">
-                    <h3 class="stat-value" >${numberOfClasses}</h3>
-                    <p class="stat-label">Classes</p>
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <h3 class="stat-value">${averagePriceEUR} EUR</h3>
+                        <p class="stat-label">Avg. Price (EUR)</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+
+                    <div class="stat-content">
+                        <h3 class="stat-value">${averagePriceBGN} Leva</h3>
+                        <p class="stat-label">Avg. Price (BGN)</p>
+                    </div>
+
                 </div>
 
             </div>
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fas fa-euro-sign"></i>
-                </div>
-
-                <div class="stat-content">
-                    <h3 class="stat-value" >${averagePriceEUR} EUR</h3>
-                    <p class="stat-label">Avg. Price (EUR)</p>
-                </div>
-
-            </div>
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fas fa-money-bill-wave"></i>
-                </div>
-
-                <div class="stat-content">
-                    <h3 class="stat-value" >${averagePriceBGN} Leva</h3>
-                    <p class="stat-label">Avg. Price (BGN)</p>
-                </div>
-
-            </div>
-
-        </div>
         </div>
 
         <div class="offers-list-container">
@@ -114,13 +114,23 @@
 
                             <div class="offer-actions">
 
-                                <a class="btn-delete" style="margin-right: 35px;" href="/tutorials/edit/${w.id}">
-                                    <i class="fas fa-wrench" style="margin-right: 6px;"></i> Edit
-                                </a>
+                                <form action="/tutorials/edit/${w.id}" method="post" style="display: inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-addToFavorite">
+                                        <i class="fas fa-wrench" style="margin-right: 6px;"></i>Edit
+                                    </button>
+                                </form>
 
-                                <a class="btn-delete" href="/tutorials/removeFromMyOffers/${w.id}" onclick="return confirm('Are you sure you want to delete the offer')">
-                                    <i class="fas fa-trash-alt" style="margin-right: 6px;"></i> Remove
-                                </a>
+
+                                <form action="/tutorials/removeFromMyOffers/${w.id}" method="post"
+                                      style="display: inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this offer?')">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-addToFavorite">
+                                        <i class="fas fa-trash-alt" style="margin-right: 6px;"></i>Remove
+                                    </button>
+                                </form>
+
 
                             </div>
 
@@ -186,9 +196,13 @@
 
                             <div class="offer-actions">
 
-                                <a class="btn-delete" href="/tutorials/removeOfferFromFavorite/${w.id}" onclick="return confirm('Are you sure you want to remove the offer from favorites')">
-                                    <i class="fas fa-trash-alt" style="margin-right: 6px;"></i> Remove
-                                </a>
+                                <form action="/tutorials/removeOfferFromFavorite/${w.id}" method="post"
+                                      style="display: inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-delete">
+                                        <i class="fas fa-trash-alt" style="margin-right: 6px;"></i>Remove
+                                    </button>
+                                </form>
 
                             </div>
 
@@ -212,11 +226,11 @@
         </div>
 
 
-
         <div class="div-home-padding-1rem" style="max-width: 1000px;">
 
             <div style="display: flex ">
-                <p class="subject-description" style="padding-top: 1.2rem">Account termination is permanent and cannot be
+                <p class="subject-description" style="padding-top: 1.2rem">Account termination is permanent and cannot
+                    be
                     undone.</p>
 
                 <div style="text-align: right;">
@@ -235,7 +249,6 @@
         </div>
 
     </div>
-
 
 
 </main>

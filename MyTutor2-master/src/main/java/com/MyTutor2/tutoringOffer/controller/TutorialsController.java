@@ -164,7 +164,7 @@ public class TutorialsController {
 
     }
 
-    @GetMapping("/removeFromMyOffers/{id}")
+    @PostMapping("/removeFromMyOffers/{id}")
     public String remove(@PathVariable Long id) throws TutorialNotFoundException {
 
         List<User> allUsers = userService.findAllUsers();
@@ -189,7 +189,7 @@ public class TutorialsController {
 
 
 
-    @GetMapping("/removeOfferFromFavorite/{id}")
+    @PostMapping("/removeOfferFromFavorite/{id}")
     public String removeOfferFromFavorite(@PathVariable Long id,
                                           @AuthenticationPrincipal UserDetails userDetails,
                                           @RequestHeader(value = "Referer",required = false) String referer) throws TutorialNotFoundException {
@@ -271,7 +271,7 @@ public class TutorialsController {
     }
 
     //write a function where i will edint the information in the tutorial. the erquest is send to /tutorials/edit/${w.id}"
-    @GetMapping("/edit/{id}")
+    @PostMapping("/edit/{id}")
     public String editTutorial(@PathVariable Long id, Model model, Authentication auth) throws TutorialNotFoundException {
 
         if (auth == null || !auth.isAuthenticated()) {
@@ -316,7 +316,7 @@ public class TutorialsController {
     }
 
 
-    @GetMapping("/addToFavorite/{id}")
+    @PostMapping("/addToFavorite/{id}")
     public String addToFavorite(@PathVariable Long id,
                                 @AuthenticationPrincipal UserDetails userDetails,
                                 @RequestHeader(value = "Referer", required = false) String referer) // to get the previous page URL

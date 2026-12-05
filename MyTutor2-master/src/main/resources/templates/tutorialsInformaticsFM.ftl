@@ -12,7 +12,7 @@
 
     <div class="offers-container">
 
-        <div class="general-header" >
+        <div class="general-header">
             <h1 class="main-title">
                 Informatics Offers
             </h1>
@@ -29,12 +29,15 @@
                            placeholder="Search for informatics offers..."
                            value="${searchTerm!}">
 
-                    <button class="btn-action primary" type="submit" id="button-addon2" style="margin-left: 10px;">Search</button>
+                    <button class="btn-action primary" type="submit" id="button-addon2" style="margin-left: 10px;">
+                        Search
+                    </button>
                 </div>
             </form>
 
             <div class="dropdown">
-                <button class="btn-action primary dropdown-toggle" type="button" id="sortingDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button class="btn-action primary dropdown-toggle" type="button" id="sortingDropdown"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-sort"></i> Sorting method
                 </button>
 
@@ -48,7 +51,6 @@
                 </div>
             </div>
         </div>
-
 
 
         <div class="offers-list-container">
@@ -74,21 +76,22 @@
 
                                 <div class="offer-tutor">
 
-<#--                                    <i class="fas fa-user-graduate me-2" style="margin-right: 8px"></i>-->
-<#--                                    <p style="margin-right: 40px">${w.emailOfTheTutor}</p>-->
-
-                                    <button type="button" class="btn-addToFavorite" data-bs-toggle="modal" data-bs-target="#emailModal-${w.id}">
-                                        <i class="fas fa-user-graduate me-2" style="margin-right: 8px"></i> Send an Email to ${w.emailOfTheTutor}
+                                    <button type="button" class="btn-addToFavorite" data-bs-toggle="modal"
+                                            data-bs-target="#emailModal-${w.id}">
+                                        <i class="fas fa-user-graduate me-2" style="margin-right: 8px"></i> Send an
+                                        Email to ${w.emailOfTheTutor}
                                     </button>
 
                                     <i class="fas fa-calendar-alt" style="margin-left: 0.7rem"></i>
                                     <p style="margin-left: 0.5rem">${w.getCreatedOn()}</p>
                                 </div>
 
-                                <div class="btn-addToFavorite">
-                                    <i class="fas fa-star" style="color: #007bff;"></i>
-                                    <a href="/tutorials/addToFavorite/${w.id}" style="text-decoration: none" > add to favorite</a>
-                                </div>
+                                <form action="/tutorials/addToFavorite/${w.id}" method="post" style="display: inline">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-addToFavorite">
+                                        <i class="fas fa-star" style="color: #007bff;"></i> add to favorite
+                                    </button>
+                                </form>
 
                             </div>
 
@@ -122,7 +125,8 @@
 
                                     <div class="modal-body">
                                         <input type="hidden" name="recipientEmail" value="${w.emailOfTheTutor}">
-                                        <textarea class="form-control" name="message" placeholder="Type your message..." required></textarea>
+                                        <textarea class="form-control" name="message" placeholder="Type your message..."
+                                                  required></textarea>
                                     </div>
 
                                     <div class="modal-footer">

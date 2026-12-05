@@ -59,9 +59,14 @@
                                 </div>
 
 
-                                <a class="btn-delete-user" href="/users/removeByAdmin/${w.id}" onclick="return confirm('Are you sure you want to delete this user?')">
-                                    <i class="fas fa-trash-alt" style="margin-right: 8px;"></i> Delete User
-                                </a>
+                                <form action="/users/removeByAdmin/${w.id}" method="post" style="display: inline"
+                                onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                                    <button type="submit" class="btn-delete-user">
+                                        <i class="fas fa-trash-alt" style="margin-right: 8px;"></i> Delete User
+                                    </button>
+                                </form>
+
                             </div>
 
                         </div>
