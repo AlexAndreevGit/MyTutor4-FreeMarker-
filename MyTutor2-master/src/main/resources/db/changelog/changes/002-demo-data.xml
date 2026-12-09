@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="002-users" author="Alex" context="dev">
+        <insert tableName="tutors">
+            <column name="username" value="admin1"/>
+            <column name="email" value="admin1@gmail.com"/>
+            <column name="password" value="cfc4d16e87dda27054c431f14066d9f3cba7f8597195a3d5a84cfa7b913a55ba25b6f3be913980b063651ed42c2a99da"/>
+        </insert>
+        <insert tableName="tutors">
+            <column name="username" value="user1"/>
+            <column name="email" value="u1@gmail.com"/>
+            <column name="password" value="083d29ef0874a60e104277c50d3fcecae9098c7a7e9ac1060d64b871c8dc6dff39552ef80e87d575f181dc817460bd98"/>
+        </insert>
+        <insert tableName="tutors">
+            <column name="username" value="user2"/>
+            <column name="email" value="u2@gmail.com"/>
+            <column name="password" value="8ac26c5470c0cf7df760b1ca1aaa0ed8068fdd6755a84ea551c574a7cd073ab74eaf97e375ecc73146b119e1901d496f"/>
+        </insert>
+        <insert tableName="tutors">
+            <column name="username" value="user3"/>
+            <column name="email" value="u3@gmail.com"/>
+            <column name="password" value="bcf757f6472373bd4c8bc28baf5b9814b5c3f6e51bfe10cbfbe3eff03879ed7570d3705e2da18114db96577b518cd398"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-user-roles" author="Alex" context="dev">
+        <!-- one insert per user/role pair: all four get USER, admin1 also gets ADMIN -->
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM tutors WHERE username = 'admin1')"/>
+            <column name="user_role_entity_id" valueComputed="(SELECT id FROM roles WHERE role = 'ADMIN')"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM tutors WHERE username = 'admin1')"/>
+            <column name="user_role_entity_id" valueComputed="(SELECT id FROM roles WHERE role = 'USER')"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="user_role_entity_id" valueComputed="(SELECT id FROM roles WHERE role = 'USER')"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user2')"/>
+            <column name="user_role_entity_id" valueComputed="(SELECT id FROM roles WHERE role = 'USER')"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user3')"/>
+            <column name="user_role_entity_id" valueComputed="(SELECT id FROM roles WHERE role = 'USER')"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-offers" author="Alex" context="dev">
+        <!-- one insert per offer, 14 in total -->
+
+        <!-- Mathematics -->
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Advanced Calculus for STEM Majors"/>
+            <column name="description" value="Deepen your understanding of multivariable calculus, limits, integrals, and series through clear explanations and examples."/>
+            <column name="price" valueNumeric="20.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'MATHEMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-07-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Linear Algebra for Engineers"/>
+            <column name="description" value="Explore vector spaces, matrix operations, and eigenvalues with practical applications in engineering and computer science."/>
+            <column name="price" valueNumeric="15.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'MATHEMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user2')"/>
+            <column name="created_on" valueDate="2025-06-11"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Real Analysis: Foundations of Calculus"/>
+            <column name="description" value="Understand sequences, continuity, and rigorous proofs to build a solid foundation in real mathematical analysis."/>
+            <column name="price" valueNumeric="25.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'MATHEMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user3')"/>
+            <column name="created_on" valueDate="2025-04-10"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Numerical Methods for Applied Mathematics"/>
+            <column name="description" value="Study root-finding, numerical integration, and differential equation solving using computational techniques and algorithms."/>
+            <column name="price" valueNumeric="18.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'MATHEMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-03-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Discrete Mathematics for Computer Science"/>
+            <column name="description" value="Dive into logic, set theory, combinatorics, and graph theory—essential tools for theoretical computer science and algorithms."/>
+            <column name="price" valueNumeric="15.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'MATHEMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user2')"/>
+            <column name="created_on" valueDate="2025-01-12"/>
+        </insert>
+
+        <!-- Informatics -->
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Introduction to Programming with Python"/>
+            <column name="description" value="Learn programming fundamentals, data types, loops, and functions using Python—perfect for beginners in Informatics."/>
+            <column name="price" valueNumeric="30.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-02-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Object-Oriented Programming in Java"/>
+            <column name="description" value="Understand classes, inheritance, and polymorphism to build structured and maintainable Java applications from scratch."/>
+            <column name="price" valueNumeric="15.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user2')"/>
+            <column name="created_on" valueDate="2025-07-15"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Web Development with HTML, CSS, and JavaScript"/>
+            <column name="description" value="Build responsive and interactive websites using core web technologies and modern front-end development practices."/>
+            <column name="price" valueNumeric="30.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user3')"/>
+            <column name="created_on" valueDate="2025-07-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Databases and SQL Fundamentals"/>
+            <column name="description" value="Learn relational database design, normalization, and how to query data efficiently using SQL commands and joins."/>
+            <column name="price" valueNumeric="20.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-02-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Software Engineering Principles"/>
+            <column name="description" value="Discover the software development lifecycle, version control, and testing to develop reliable and scalable software systems."/>
+            <column name="price" valueNumeric="17.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user2')"/>
+            <column name="created_on" valueDate="2025-01-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Operating Systems and Computer Architecture"/>
+            <column name="description" value="Gain insights into processes, memory management, file systems, and how hardware and software interact."/>
+            <column name="price" valueNumeric="18.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'INFORMATICS')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user3')"/>
+            <column name="created_on" valueDate="2025-07-20"/>
+        </insert>
+
+        <!-- Other -->
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Data Visualization and Storytelling"/>
+            <column name="description" value="Create insightful visualizations using tools like Seaborn, Plotly, and Tableau to communicate data-driven findings effectively."/>
+            <column name="price" valueNumeric="20.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'OTHER')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-03-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Introduction to Data Science with Python"/>
+            <column name="description" value="Learn data cleaning, visualization, and analysis using pandas, NumPy, and matplotlib in practical Python projects."/>
+            <column name="price" valueNumeric="25.5"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'OTHER')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-01-12"/>
+        </insert>
+        <insert tableName="tutoring_offer">
+            <column name="name" value="Big Data and Cloud Analytics"/>
+            <column name="description" value="Explore Hadoop, Spark, and cloud platforms to process and analyze large-scale data efficiently."/>
+            <column name="price" valueNumeric="18.0"/>
+            <column name="category_id" valueComputed="(SELECT id FROM tutoring_category WHERE name = 'OTHER')"/>
+            <column name="added_by_id" valueComputed="(SELECT id FROM tutors WHERE username = 'user1')"/>
+            <column name="created_on" valueDate="2025-07-05"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-roles" author="Alex">
+        <insert tableName="roles">
+            <column name="role" value="USER"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="role" value="ADMIN"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="001-categories" author="Alex">
+        <insert tableName="tutoring_category">
+            <column name="name" value="MATHEMATICS"/>
+            <column name="description" value="Mathematics is the abstract science of number, quantity, and space, which can be applied to patterns, structures, and changes in the physical world through logical reasoning and quantitative calculations."/>
+        </insert>
+        <insert tableName="tutoring_category">
+            <column name="name" value="INFORMATICS"/>
+            <column name="description" value="Informatics is the interdisciplinary study of information processing, management, and dissemination, encompassing the design, implementation, and evaluation of computational systems and their impact on society."/>
+        </insert>
+        <insert tableName="tutoring_category">
+            <column name="name" value="OTHER"/>
+            <column name="description" value="Data science is the multidisciplinary field that combines statistical analysis, machine learning, and domain expertise to extract insights and knowledge from structured and unstructured data."/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

@@ -4,12 +4,12 @@ spring:
     name: demo2
   datasource:
     driverClassName: com.mysql.cj.jdbc.Driver
-    url: "jdbc:mysql://localhost:3306/MyTutorProject20?allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true&serverTimezone=UTC"
+    url: "jdbc:mysql://localhost:3306/MyTutorProject21?allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true&serverTimezone=UTC"
     username: root
     password: "!VarnaVarna35!"
-#    url: "jdbc:mysql://alv4v3hlsipxnujn.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:3306/ctw1urnaqst0giuj"
-#    username: le4t7y4rkbbli3j5
-#    password: mqpuo3fcsf2nhrdy
+  #    url: "jdbc:mysql://alv4v3hlsipxnujn.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:3306/ctw1urnaqst0giuj"
+  #    username: le4t7y4rkbbli3j5
+  #    password: mqpuo3fcsf2nhrdy
   servlet:
     multipart:
       max-file-size: 1MB
@@ -38,8 +38,6 @@ spring:
       hibernate:
         format_sql: true
 
-    #      ensures that data source initialization is delayed until the application context is fully prepared.
-    defer-datasource-initialization: true
 
   freemarker:
     template-loader-path: classpath:/templates/
@@ -62,6 +60,9 @@ spring:
           starttls:
             enable: true
 
+  liquibase:
+    enabled: false
+
   #ExchangeRates_Step_1 -> Settings/Configuration to connect to the REST API
   #ExchangeRates_Step_2 -> configure FOREX_API_KEY under environment variables
 forex: #creating a Section
@@ -69,6 +70,11 @@ forex: #creating a Section
     key: ${FOREX_API_KEY:}   # the key is my unique ID that I got after the registration. I have to pay if I wat it after 1000 times .The keys are information that should not be in the code
     url: "https://openexchangerates.org/api/latest.json?app_id={app_id}"  #app_id is a placeholder
     base: "USD"
+
+app:
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    contexts: dev
 
 
 openai:

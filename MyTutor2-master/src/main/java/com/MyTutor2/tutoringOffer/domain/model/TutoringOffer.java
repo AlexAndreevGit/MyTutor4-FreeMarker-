@@ -53,7 +53,7 @@ public class TutoringOffer extends BaseEntity {
     }
 
     public TutoringOffer() {
-
+        //JPA
     }
 
     public String getName() {
