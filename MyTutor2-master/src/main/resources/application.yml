@@ -83,3 +83,13 @@ openai:
     url: "https://api.openai.com/v1/chat/completions"
   model: gpt-4o-mini-2024-07-18
 
+server:
+  servlet:
+    session:
+      timeout: 15m
+
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+
